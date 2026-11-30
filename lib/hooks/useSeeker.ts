@@ -4,8 +4,7 @@ import { useEffect, useState } from 'react'
 
 import { getSeeker } from '@/utils/getSeeker'
 
-export function useSeeker(animationRef: React.RefObject<null | AnimationItem>,
-  isActive: boolean) {
+export function useSeeker(animationRef: React.RefObject<null | AnimationItem>, isActive: boolean) {
   const [seeker, setSeeker] = useState(0)
 
   useEffect(() => {

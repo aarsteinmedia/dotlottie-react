@@ -2,16 +2,15 @@ import type { AnimationDirection, AnimationItem } from '@aarsteinmedia/lottie-we
 
 import { PlayerEvent, PlayMode } from '@aarsteinmedia/lottie-web/utils'
 import {
-  useEffect, useLayoutEffect, useRef
+  useEffect,
+  useLayoutEffect,
+  useRef
 } from 'react'
 
 import type { PlayerConfig, PlayerPlayback } from '@/context/AppContext'
 import type { AnimationEventHandlers } from '@/types'
 
-import {
-  usePlayerDispatch,
-  usePlayerStateRef
-} from '@/hooks/useApp'
+import { usePlayerDispatch, usePlayerStateRef } from '@/hooks/useApp'
 import { useEventListener } from '@/hooks/useEventListener'
 import { isPlaybackLocked } from '@/utils'
 import { PlayerState } from '@/utils/enums'
@@ -27,10 +26,7 @@ interface Props {
   next: () => void
   onComplete?: () => void
   onError?: (message?: string) => void
-  onFrame?: (detail: {
-    frame: number
-    seeker: number
-  }) => void
+  onFrame?: (detail: { frame: number, seeker: number }) => void
   onLoad?: () => void
   onLoop?: () => void
   play: () => void
@@ -76,13 +72,13 @@ export function usePlayerEvents({
       onComplete?.()
 
       const {
-        asset, config, playback
+        asset,
+        config,
+        playback
       } = stateRef.current
 
       if (asset.animations.length > 1) {
-        if (
-          asset.multiAnimationSettings[playback.currentAnimation + 1]?.autoplay
-        ) {
+        if (asset.multiAnimationSettings[playback.currentAnimation + 1]?.autoplay) {
           next()
 
           return
@@ -96,13 +92,7 @@ export function usePlayerEvents({
 
       const seeker = getSeeker(animationRef.current)
 
-      dispatch({
-        patch: {
-          playerState: PlayerState.Completed,
-          seeker
-        },
-        type: 'SET_PLAYBACK'
-      })
+      dispatch({ patch: { playerState: PlayerState.Completed, seeker }, type: 'SET_PLAYBACK' })
     },
 
     /**
@@ -155,8 +145,7 @@ export function usePlayerEvents({
       }, intermission)
     },
 
-    handleLoopLimit = (config: PlayerConfig,
-      playback: PlayerPlayback) => {
+    handleLoopLimit = (config: PlayerConfig, playback: PlayerPlayback) => {
       let shouldContinue = true,
         loopsCompleted = playback.loopsCompleted + 1
 
@@ -176,13 +165,7 @@ export function usePlayerEvents({
         playerState = PlayerState.Completed
       }
 
-      dispatch({
-        patch: {
-          loopsCompleted,
-          playerState
-        },
-        type: 'SET_PLAYBACK'
-      })
+      dispatch({ patch: { loopsCompleted, playerState }, type: 'SET_PLAYBACK' })
 
       onLoop?.()
 
@@ -198,10 +181,7 @@ export function usePlayerEvents({
 
       const { config, playback } = stateRef.current,
 
-        {
-          playDirection,
-          totalFrames,
-        } = animationRef.current,
+        { playDirection, totalFrames } = animationRef.current,
         inPoint = playback.segment ? playback.segment[0] : 0,
         outPoint = playback.segment ? playback.segment[1] : totalFrames
 
@@ -214,8 +194,7 @@ export function usePlayerEvents({
       }
 
       if (config.mode === PlayMode.Bounce) {
-        animationRef.current.goToAndStop(playDirection === -1 ? inPoint : outPoint * 0.99,
-          true)
+        animationRef.current.goToAndStop(playDirection === -1 ? inPoint : outPoint * 0.99, true)
 
         animationRef.current.setDirection((playDirection * -1) as AnimationDirection)
 
@@ -224,8 +203,7 @@ export function usePlayerEvents({
         return
       }
 
-      animationRef.current.goToAndStop(playDirection === -1 ? outPoint * 0.99 : inPoint,
-        true)
+      animationRef.current.goToAndStop(playDirection === -1 ? outPoint * 0.99 : inPoint, true)
 
       scheduleIntermissionPlay()
     },
@@ -237,20 +215,14 @@ export function usePlayerEvents({
       const { currentFrame, totalFrames } = animationRef.current,
         seeker = Math.round(currentFrame / totalFrames * 100)
 
-      onFrame?.({
-        frame: currentFrame,
-        seeker
-      })
+      onFrame?.({ frame: currentFrame, seeker })
     },
 
     dataFailed = () => {
       try {
         onError?.()
       } finally {
-        dispatch({
-          errorMessage: 'Invalid or corrupt file',
-          type: 'LOAD_ERROR'
-        })
+        dispatch({ errorMessage: 'Invalid or corrupt file', type: 'LOAD_ERROR' })
       }
     },
 
@@ -269,10 +241,14 @@ export function usePlayerEvents({
   })
 
   useEventListener(
-    'mouseenter', mouseEnter, { element: container }
+    'mouseenter',
+    mouseEnter,
+    { element: container }
   )
   useEventListener(
-    'mouseleave', mouseLeave, { element: container }
+    'mouseleave',
+    mouseLeave,
+    { element: container }
   )
 
   useEffect(() => clearIntermissionTimeout, [])

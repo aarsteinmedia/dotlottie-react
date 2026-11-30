@@ -1,6 +1,10 @@
 import { renderToString } from 'react-dom/server'
 import {
-  afterEach, describe, expect, test, vi
+  afterEach,
+  describe,
+  expect,
+  test,
+  vi
 } from 'vitest'
 
 describe('useEventListener (server)', () => {
@@ -14,7 +18,9 @@ describe('useEventListener (server)', () => {
 
     function Harness() {
       useEventListener(
-        'focus', vi.fn(), WINDOW_LISTENER_OPTS
+        'focus',
+        vi.fn(),
+        WINDOW_LISTENER_OPTS
       )
 
       return null

@@ -1,6 +1,8 @@
 import type {
   AnimationData,
-  AnimationSettings, LottieManifest, Vector2
+  AnimationSettings,
+  LottieManifest,
+  Vector2
 } from '@aarsteinmedia/lottie-web'
 import type { PlayMode, RendererType } from '@aarsteinmedia/lottie-web/utils'
 

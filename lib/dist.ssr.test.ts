@@ -1,6 +1,8 @@
 import { readFile } from 'node:fs/promises'
 import {
-  describe, expect, test
+  describe,
+  expect,
+  test
 } from 'vitest'
 
 describe('dist entried', () => {

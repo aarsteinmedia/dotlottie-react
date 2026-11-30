@@ -1,7 +1,10 @@
 import type { AnimationItem } from '@aarsteinmedia/lottie-web'
 
 import {
-  describe, expect, vi, test
+  describe,
+  expect,
+  vi,
+  test
 } from 'vitest'
 
 import type { PlayerAction } from '@/types'
@@ -45,13 +48,7 @@ describe('handleSeek', () => {
 
     expect(animationItem.goToAndPlay).toHaveBeenCalledWith(100, true)
     expect(animationItem.goToAndStop).not.toHaveBeenCalled()
-    expect(dispatch).toHaveBeenCalledWith({
-      patch: {
-        playerState: PlayerState.Playing,
-        seeker: 50,
-      },
-      type: 'SET_PLAYBACK',
-    })
+    expect(dispatch).toHaveBeenCalledWith({ patch: { playerState: PlayerState.Playing, seeker: 50 }, type: 'SET_PLAYBACK' })
   })
 
   test('seeks to an absolute frame while paused', () => {
@@ -67,13 +64,7 @@ describe('handleSeek', () => {
 
     expect(animationItem.goToAndStop).toHaveBeenCalledWith(25, true)
     expect(animationItem.pause).toHaveBeenCalled()
-    expect(dispatch).toHaveBeenCalledWith({
-      patch: {
-        playerState: PlayerState.Frozen,
-        seeker: 25,
-      },
-      type: 'SET_PLAYBACK',
-    })
+    expect(dispatch).toHaveBeenCalledWith({ patch: { playerState: PlayerState.Frozen, seeker: 25 }, type: 'SET_PLAYBACK' })
   })
 
   test('ignores invalid seek values', () => {

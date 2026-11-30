@@ -6,14 +6,17 @@ import { fileURLToPath } from 'node:url'
 const { url } = import.meta,
   __dirname = dirname(fileURLToPath(url)),
   assets = readdirSync(resolve(
-    __dirname, 'public', 'assets'
+    __dirname,
+    'public',
+    'assets'
   )).filter(file => /\.(?:json|lottie)$/i.test(file))
 
 try {
   writeFileSync(resolve(
-    __dirname, 'src', 'files.ts'
-  ),
-  `const files = ${JSON.stringify(assets)}
+    __dirname,
+    'src',
+    'files.ts'
+  ), `const files = ${JSON.stringify(assets)}
 
 export default files`)
 } catch (error) {

@@ -28,10 +28,7 @@ export function playerReducer(state: AppState, action: PlayerAction) {
     case 'LOAD_START': {
       return {
         ...state,
-        config: {
-          ...state.config,
-          src: action.src
-        },
+        config: { ...state.config, src: action.src },
         playback: {
           ...state.playback,
           currentAnimation: 0,
@@ -50,10 +47,7 @@ export function playerReducer(state: AppState, action: PlayerAction) {
           isDotLottie: action.payload.isDotLottie,
           manifest: action.payload.manifest
         },
-        config: {
-          ...state.config,
-          mode: action.payload.mode
-        },
+        config: { ...state.config, mode: action.payload.mode },
         playback: {
           ...state.playback,
           loopsCompleted: 0,
@@ -63,79 +57,41 @@ export function playerReducer(state: AppState, action: PlayerAction) {
       }
     }
     case 'SET_MULTI_ANIMATION_SETTINGS': {
-      return {
-        ...state,
-        asset: {
-          ...state.asset,
-          multiAnimationSettings: action.settings
-        }
-      }
+      return { ...state, asset: { ...state.asset, multiAnimationSettings: action.settings } }
     }
     case 'SET_PLAYBACK': {
       const { playerState } = state.playback,
         nextPlayerState = action.patch.playerState
 
       // Only LOAD_* actions may leave Loading/Error; ignore stale animation events.
-      if (
-        nextPlayerState !== undefined
+      if (nextPlayerState !== undefined
         && nextPlayerState !== playerState
-        && (playerState === PlayerState.Error || playerState === PlayerState.Loading)
-      ) {
+        && (playerState === PlayerState.Error || playerState === PlayerState.Loading)) {
         const { playerState: _ignored, ...rest } = action.patch
 
         if (Object.keys(rest).length === 0) {
           return state
         }
 
-        return {
-          ...state,
-          playback: {
-            ...state.playback,
-            ...rest
-          }
-        }
+        return { ...state, playback: { ...state.playback, ...rest } }
       }
 
-      return {
-        ...state,
-        playback: {
-          ...state.playback,
-          ...action.patch
-        }
-      }
+      return { ...state, playback: { ...state.playback, ...action.patch } }
     }
     case 'SET_SEGMENT': {
-      return {
-        ...state,
-        playback: {
-          ...state.playback,
-          segment: action.segment
-        }
-      }
+      return { ...state, playback: { ...state.playback, segment: action.segment } }
     }
     case 'SWITCH_ANIMATION': {
       return {
         ...state,
         config: action.mode === undefined
           ? state.config
-          : {
-            ...state.config,
-            mode: action.mode
-          },
-        playback: {
-          ...state.playback,
-          currentAnimation: action.currentAnimation
-        }
+          : { ...state.config, mode: action.mode },
+        playback: { ...state.playback, currentAnimation: action.currentAnimation }
       }
     }
     case 'SYNC_CONFIG': {
-      return {
-        ...state,
-        config: {
-          ...state.config,
-          ...action.patch
-        }
-      }
+      return { ...state, config: { ...state.config, ...action.patch } }
     }
     default: {
       return state

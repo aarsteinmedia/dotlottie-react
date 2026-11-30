@@ -1,5 +1,7 @@
 import type {
-  AnimationConfiguration, AnimationData, AnimationItem
+  AnimationConfiguration,
+  AnimationData,
+  AnimationItem
 } from '@aarsteinmedia/lottie-web'
 
 import type { UseLottieInstance } from '@/types'
@@ -12,10 +14,7 @@ export function createInstance(
 ): AnimationItem {
   animationRef.current?.destroy()
 
-  const item = loadAnimation({
-    ...config,
-    animationData
-  })
+  const item = loadAnimation({ ...config, animationData })
 
   animationRef.current = item
 

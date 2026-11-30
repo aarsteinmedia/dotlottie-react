@@ -32,10 +32,7 @@ export const aspectRatio = (objectFit: ObjectFit) => {
   },
 
   handleErrors = (err: unknown) => {
-    const res = {
-      message: 'Unknown error',
-      status: IS_SERVER ? 500 : 400,
-    }
+    const res = { message: 'Unknown error', status: IS_SERVER ? 500 : 400 }
 
     if (err && typeof err === 'object') {
       if ('message' in err && typeof err.message === 'string') {

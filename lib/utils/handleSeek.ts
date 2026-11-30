@@ -37,13 +37,7 @@ export function handleSeek({
 
   if (seekOrigin === PlayerState.Playing) {
     animationItem.goToAndPlay(frame, true)
-    dispatch({
-      patch: {
-        playerState: PlayerState.Playing,
-        seeker
-      },
-      type: 'SET_PLAYBACK'
-    })
+    dispatch({ patch: { playerState: PlayerState.Playing, seeker }, type: 'SET_PLAYBACK' })
 
     return
   }
@@ -51,11 +45,5 @@ export function handleSeek({
   animationItem.goToAndStop(frame, true)
   animationItem.pause()
 
-  dispatch({
-    patch: {
-      playerState: seekOrigin ?? PlayerState.Paused,
-      seeker
-    },
-    type: 'SET_PLAYBACK'
-  })
+  dispatch({ patch: { playerState: seekOrigin ?? PlayerState.Paused, seeker }, type: 'SET_PLAYBACK' })
 }

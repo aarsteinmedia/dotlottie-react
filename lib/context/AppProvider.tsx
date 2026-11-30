@@ -2,14 +2,18 @@
 import { createElementID } from '@aarsteinmedia/lottie-web/utils'
 import {
   useCallback,
-  useEffect, useRef,
+  useEffect,
+  useRef,
   useState
 } from 'react'
 
 import type { PlayerAction } from '@/types'
 
 import {
-  PlayerDispatchContext, PlayerStateContext, PlayerStateRefContext, type PlayerConfig
+  PlayerDispatchContext,
+  PlayerStateContext,
+  PlayerStateRefContext,
+  type PlayerConfig
 } from '@/context/AppContext'
 import { createInitialState, playerReducer } from '@/context/playerReducer'
 
@@ -49,21 +53,19 @@ export default function AppProvider(props: Props) {
     } = props
 
   useEffect(() => {
-    dispatch({
-      patch: {
-        animateOnScroll,
-        autoplay,
-        controls,
-        loop,
-        mode,
-        renderer,
-        simple,
-        src: src ?? null,
-        subframe,
-        ...id ? { id } : {}
-      },
-      type: 'SYNC_CONFIG'
-    })
+    // eslint-disable-next-line react-you-might-not-need-an-effect/no-derived-state
+    dispatch({patch: {
+      animateOnScroll,
+      autoplay,
+      controls,
+      loop,
+      mode,
+      renderer,
+      simple,
+      src: src ?? null,
+      subframe,
+      ...id ? { id } : {}
+    }, type: 'SYNC_CONFIG'})
   }, [
     animateOnScroll,
     autoplay,

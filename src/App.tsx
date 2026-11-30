@@ -1,5 +1,5 @@
 import files from '@src/files'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { ObjectFit, RendererType } from '@/enums'
 import DotLottiePlayer from '@/full'
@@ -7,12 +7,23 @@ import DotLottiePlayer from '@/full'
 export default function App() {
   const [state, setState] = useState({
       aspectRatio: '1',
-      asset: localStorage.getItem('asset') ?? 'am.lottie',
-      attributes: localStorage.getItem('attributes') ?? 'autoplay',
-      renderer: localStorage.getItem('renderer') ?? RendererType.SVG,
-      showControls: Boolean(JSON.parse(localStorage.getItem('controls') ?? 'true'))
+      asset: 'am.lottie',
+      attributes: 'autoplay',
+      renderer: RendererType.SVG,
+      showControls: true
     }),
     isAnimateOnScroll = state.attributes === 'animateOnScroll'
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect, react-you-might-not-need-an-effect/no-initialize-state, @eslint-react/set-state-in-effect
+    setState(prev => ({
+      ...prev,
+      asset: localStorage.getItem('asset') ?? prev.asset,
+      attributes: localStorage.getItem('attributes') ?? prev.attributes,
+      renderer: localStorage.getItem('renderer') as any ?? prev.renderer,
+      showControls: Boolean(JSON.parse(localStorage.getItem('controls') ?? `${prev.showControls}`))
+    }))
+  }, [])
 
   return (
     <>
@@ -27,10 +38,7 @@ export default function App() {
                 type="checkbox"
                 checked={state.showControls}
                 onChange={({ target: { checked } }) => {
-                  setState(prev => ({
-                    ...prev,
-                    showControls: checked
-                  }))
+                  setState(prev => ({ ...prev, showControls: checked }))
                   localStorage.setItem('controls', JSON.stringify(checked))
                 }}
               />
@@ -42,10 +50,7 @@ export default function App() {
                 name="attributes"
                 value={state.attributes}
                 onChange={({ target: { value } }) => {
-                  setState(prev => ({
-                    ...prev,
-                    attributes: value
-                  }))
+                  setState(prev => ({ ...prev, attributes: value }))
                   localStorage.setItem('attributes', value)
                 }}
               >
@@ -63,10 +68,7 @@ export default function App() {
                 name="renderer"
                 value={state.renderer}
                 onChange={({ target: { value } }) => {
-                  setState(prev => ({
-                    ...prev,
-                    renderer: value
-                  }))
+                  setState(prev => ({ ...prev, renderer: value as unknown as RendererType }))
                   localStorage.setItem('renderer', value)
                 }}
               >
@@ -83,10 +85,7 @@ export default function App() {
                 name="path"
                 value={state.asset}
                 onChange={({ target: { value } }) => {
-                  setState(prev => ({
-                    ...prev,
-                    asset: value
-                  }))
+                  setState(prev => ({ ...prev, asset: value }))
                   localStorage.setItem('asset', value)
                 }}
               >
@@ -101,7 +100,7 @@ export default function App() {
       <DotLottiePlayer
         objectFit={ObjectFit.Cover}
         autoplay
-        renderer={state.renderer as unknown as RendererType}
+        renderer={state.renderer}
         loop
         className="background"
         src="/assets/menuAnimation.lottie"
@@ -140,7 +139,7 @@ export default function App() {
             animateOnScroll={isAnimateOnScroll}
             controls={state.showControls}
             subframe
-            renderer={state.renderer as unknown as RendererType}
+            renderer={state.renderer}
             className="preview"
             src={`/assets/${state.asset}`}
             background="rgba(255,255,255,0.8)"

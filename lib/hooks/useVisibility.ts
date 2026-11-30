@@ -1,11 +1,15 @@
 import type { AnimationItem } from '@aarsteinmedia/lottie-web'
 
 import {
-  useCallback, useEffect, useRef
+  useCallback,
+  useEffect,
+  useRef
 } from 'react'
 
 import {
-  usePlayerDispatch, usePlayerState, usePlayerStateRef
+  usePlayerDispatch,
+  usePlayerState,
+  usePlayerStateRef
 } from '@/hooks/useApp'
 import { useEventListener, WINDOW_LISTENER_OPTS } from '@/hooks/useEventListener'
 import { useIntersectionObserver } from '@/hooks/useIntersectionObserver'
@@ -25,7 +29,7 @@ export function useVisibility({
 }: Props) {
   const stateRef = usePlayerStateRef(),
     playerState = usePlayerState(),
-    frozenByVisibility = useRef(false),
+    frozenByVisibilityRef = useRef(false),
 
     isInView = useIntersectionObserver(containerRef),
 
@@ -34,17 +38,15 @@ export function useVisibility({
 
       if (!isVisible && playback.playerState === PlayerState.Playing) {
         freeze()
-        frozenByVisibility.current = true
+        frozenByVisibilityRef.current = true
       }
 
-      if (
-        isVisible
+      if (isVisible
         && playback.playerState === PlayerState.Frozen
-        && frozenByVisibility.current
-        && !config.animateOnScroll
-      ) {
+        && frozenByVisibilityRef.current
+        && !config.animateOnScroll) {
         play()
-        frozenByVisibility.current = false
+        frozenByVisibilityRef.current = false
       }
     }, [
       freeze,
@@ -66,10 +68,7 @@ export function useVisibility({
     dispatch = usePlayerDispatch()
 
   useEffect(() => {
-    dispatch({
-      patch: { isInView },
-      type: 'SET_PLAYBACK'
-    })
+    dispatch({ patch: { isInView }, type: 'SET_PLAYBACK' })
   }, [dispatch, isInView])
 
   useEffect(() => {
@@ -78,7 +77,7 @@ export function useVisibility({
     }
     freeze()
     // eslint-disable-next-line react-hooks/immutability
-    frozenByVisibility.current = true
+    frozenByVisibilityRef.current = true
   }, [
     freeze,
     isInView,
@@ -90,10 +89,14 @@ export function useVisibility({
   }, [handleIsVisible, isInView])
 
   useEventListener(
-    'focus', handleWindowBlur, WINDOW_LISTENER_OPTS
+    'focus',
+    handleWindowBlur,
+    WINDOW_LISTENER_OPTS
   )
   useEventListener(
-    'blur', handleWindowBlur, WINDOW_LISTENER_OPTS
+    'blur',
+    handleWindowBlur,
+    WINDOW_LISTENER_OPTS
   )
 
   return { getIsVisible }

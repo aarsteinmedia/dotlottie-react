@@ -1,23 +1,29 @@
 import type {
-  AnimationData, AnimationDirection, AnimationItem,
+  AnimationData,
+  AnimationDirection,
+  AnimationItem,
 } from '@aarsteinmedia/lottie-web'
 
 import { getAnimationData } from '@aarsteinmedia/lottie-web/dotlottie'
 import {
-  createElementID, PlayerEvent, PlayMode
+  createElementID,
+  PlayerEvent,
+  PlayMode
 } from '@aarsteinmedia/lottie-web/utils'
 import {
-  useCallback, useEffect, useLayoutEffect, useRef
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef
 } from 'react'
 
 import type {
-  AnimationEventHandlers, AppState, UseLottieInstance
+  AnimationEventHandlers,
+  AppState,
+  UseLottieInstance
 } from '@/types'
 
-import {
-  usePlayerDispatch,
-  usePlayerStateRef
-} from '@/hooks/useApp'
+import { usePlayerDispatch, usePlayerStateRef } from '@/hooks/useApp'
 import { handleErrors, isLottie } from '@/utils'
 import { buildAnimationConfig } from '@/utils/buildAnimationConfig'
 import { HAS_IO_SUPPORT, reducedMotionQuery } from '@/utils/constants'
@@ -35,10 +41,14 @@ const animationEvents = [
 
   buildPayload = ({
     animationData: {
-      animations = [], isDotLottie, manifest
+      animations = [],
+      isDotLottie,
+      manifest
     },
     appState: {
-      asset, config, playback
+      asset,
+      config,
+      playback
     },
     direction,
     speed
@@ -58,11 +68,9 @@ const animationEvents = [
 
     let playerState: PlayerState = PlayerState.Stopped
 
-    if (
-      !hasAnimateOnScroll
+    if (!hasAnimateOnScroll
       && (hasAutoplay
-        || multiAnimationSettings[currentAnimation]?.autoplay)
-    ) {
+        || multiAnimationSettings[currentAnimation]?.autoplay)) {
       playerState = PlayerState.Playing
     }
 
@@ -77,15 +85,13 @@ const animationEvents = [
     return {
       animations,
       isDotLottie,
-      manifest: manifest ?? {
-        animations: [{
-          autoplay: !hasAnimateOnScroll && hasAutoplay,
-          direction,
-          id: createElementID(),
-          mode,
-          speed
-        }]
-      },
+      manifest: manifest ?? {animations: [{
+        autoplay: !hasAnimateOnScroll && hasAutoplay,
+        direction,
+        id: createElementID(),
+        mode,
+        speed
+      }]},
       mode: isBounce ? PlayMode.Bounce : PlayMode.Normal,
       playerState
     }
@@ -102,12 +108,12 @@ export function useLottieInstance({
   subframe
 }: UseLottieInstance) {
   const animationRef = useRef<null | AnimationItem>(null),
-    loadGeneration = useRef(0),
+    loadGenerationRef = useRef(0),
     dispatch = usePlayerDispatch(),
     stateRef = usePlayerStateRef(),
 
     /** Latest values of props that must not trigger a reload */
-    live = useRef({
+    liveRef = useRef({
       direction,
       onLoadError,
       speed,
@@ -118,7 +124,7 @@ export function useLottieInstance({
     animationEventsRef = useRef<AnimationEventHandlers>({})
 
   useLayoutEffect(() => {
-    live.current = {
+    liveRef.current = {
       direction,
       onLoadError,
       speed,
@@ -140,13 +146,7 @@ export function useLottieInstance({
 
       const options = buildAnimationConfig(
           container,
-          {
-            ...stateRef.current,
-            playback: {
-              ...stateRef.current.playback,
-              currentAnimation: index
-            }
-          },
+          { ...stateRef.current, playback: { ...stateRef.current.playback, currentAnimation: index } },
           objectFit,
           renderer
         ),
@@ -158,9 +158,9 @@ export function useLottieInstance({
         ),
         settings = stateRef.current.asset.multiAnimationSettings.at(index)
 
-      item.setSpeed(settings?.speed ?? live.current.speed)
-      item.setDirection(settings?.direction ?? live.current.direction)
-      item.setSubframe(Boolean(live.current.subframe))
+      item.setSpeed(settings?.speed ?? liveRef.current.speed)
+      item.setDirection(settings?.direction ?? liveRef.current.direction)
+      item.setSubframe(Boolean(liveRef.current.subframe))
 
       for (const event of animationEvents) {
         item.addEventListener(event, () => {
@@ -182,22 +182,21 @@ export function useLottieInstance({
       return
     }
 
-    const generation = ++loadGeneration.current
+    const generation = ++loadGenerationRef.current
 
     // Stop the current instance so its events cannot race the new load.
     animationRef.current?.pause()
 
-    dispatch({
-      src,
-      type: 'LOAD_START'
-    })
+    dispatch({ src, type: 'LOAD_START' })
 
     try {
       const {
-        animations, isDotLottie, manifest
+        animations,
+        isDotLottie,
+        manifest
       } = await getAnimationData(src)
 
-      if (generation !== loadGeneration.current) {
+      if (generation !== loadGenerationRef.current) {
         return
       }
 
@@ -222,25 +221,20 @@ export function useLottieInstance({
             manifest
           },
           appState: stateRef.current,
-          direction: live.current.direction,
-          speed: live.current.speed
+          direction: liveRef.current.direction,
+          speed: liveRef.current.speed
         })
 
-      dispatch({
-        payload,
-        type: 'LOAD_SUCCESS'
-      })
+      dispatch({ payload, type: 'LOAD_SUCCESS' })
 
       const item = mountAtIndex(animations, nextIndex),
-        animationDirection = settings?.direction ?? live.current.direction,
+        animationDirection = settings?.direction ?? liveRef.current.direction,
 
         { animateOnScroll: hasAnimateOnScroll } = stateRef.current.config,
         { playerState: loadedPlayerState } = stateRef.current.playback
 
-      if (
-        reducedMotionQuery?.matches
-        || (loadedPlayerState !== PlayerState.Playing && !hasAnimateOnScroll)
-      ) {
+      if (reducedMotionQuery?.matches
+        || (loadedPlayerState !== PlayerState.Playing && !hasAnimateOnScroll)) {
         return
       }
       if (animationDirection === -1) {
@@ -252,15 +246,13 @@ export function useLottieInstance({
         })
       }
 
-      if (
-        loadedPlayerState === PlayerState.Playing
+      if (loadedPlayerState === PlayerState.Playing
         && !HAS_IO_SUPPORT
-        && !hasAnimateOnScroll
-      ) {
+        && !hasAnimateOnScroll) {
         item.play()
       }
     } catch (error) {
-      if (generation !== loadGeneration.current) {
+      if (generation !== loadGenerationRef.current) {
         return
       }
 
@@ -268,11 +260,8 @@ export function useLottieInstance({
 
       const { message: errorMessage } = handleErrors(error)
 
-      live.current.onLoadError?.(errorMessage)
-      dispatch({
-        errorMessage,
-        type: 'LOAD_ERROR'
-      })
+      liveRef.current.onLoadError?.(errorMessage)
+      dispatch({ errorMessage, type: 'LOAD_ERROR' })
     }
   }, [
     destroyAnimation,
@@ -305,38 +294,26 @@ export function useLottieInstance({
       if (shouldAutoplay) {
         if (config.animateOnScroll) {
           item.goToAndStop(0, true)
-          dispatch({
-            patch: { playerState: PlayerState.Paused },
-            type: 'SET_PLAYBACK'
-          })
+          dispatch({ patch: { playerState: PlayerState.Paused }, type: 'SET_PLAYBACK' })
 
           return
         }
 
         item.goToAndPlay(0, true)
-        dispatch({
-          patch: { playerState: PlayerState.Playing },
-          type: 'SET_PLAYBACK'
-        })
+        dispatch({ patch: { playerState: PlayerState.Playing }, type: 'SET_PLAYBACK' })
 
         return
       }
 
       item.goToAndStop(0, true)
-      dispatch({
-        patch: { playerState: PlayerState.Stopped },
-        type: 'SET_PLAYBACK'
-      })
+      dispatch({ patch: { playerState: PlayerState.Stopped }, type: 'SET_PLAYBACK' })
     } catch (error) {
       destroyAnimation()
 
       const { message: errorMessage } = handleErrors(error)
 
-      live.current.onLoadError?.(errorMessage)
-      dispatch({
-        errorMessage,
-        type: 'LOAD_ERROR'
-      })
+      liveRef.current.onLoadError?.(errorMessage)
+      dispatch({ errorMessage, type: 'LOAD_ERROR' })
     }
   }, [
     destroyAnimation,
@@ -381,7 +358,7 @@ export function useLottieInstance({
 
   useEffect(() => {
     return () => {
-      loadGeneration.current += 1
+      loadGenerationRef.current += 1
       destroyAnimation()
     }
   }, [destroyAnimation])

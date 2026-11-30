@@ -4,7 +4,10 @@ import { clamp } from '@aarsteinmedia/lottie-web/utils'
 import { useEffect, useRef } from 'react'
 
 import {
-  usePlayerDispatch, usePlayerPlayback, usePlayerStateRef, usePlayerStore
+  usePlayerDispatch,
+  usePlayerPlayback,
+  usePlayerStateRef,
+  usePlayerStore
 } from '@/hooks/useApp'
 import { usePlayback } from '@/hooks/usePlayback'
 import { HAS_VT_SUPPORT } from '@/utils/constants'
@@ -24,10 +27,7 @@ const _canDriveTimeline = ({ source }: ViewTimeline) => {
     }
 
     if (HAS_VT_SUPPORT) {
-      const timeline = new ViewTimeline({
-          axis: 'block',
-          subject: container
-        }),
+      const timeline = new ViewTimeline({ axis: 'block', subject: container }),
         canDriveTimeline = _canDriveTimeline(timeline)
 
       if (canDriveTimeline) {
@@ -45,8 +45,7 @@ const _canDriveTimeline = ({ source }: ViewTimeline) => {
         console.warn('[dotlottie-react] animateOnScroll: the player\'s nearest scrolling ancestor cannot '
           + 'scroll, so its ViewTimeline would never advance. This is almost always an ancestor '
           + 'with `overflow: hidden` — use `overflow: clip` instead. Falling back to viewport '
-          + 'measurement.',
-        timeline.source)
+          + 'measurement.', timeline.source)
       }
     }
 
@@ -54,15 +53,17 @@ const _canDriveTimeline = ({ source }: ViewTimeline) => {
       viewport = visualViewport?.height ?? innerHeight
 
     return clamp(
-      (viewport - top) / (viewport + height), 0, 1
+      (viewport - top) / (viewport + height),
+      0,
+      1
     )
   }
 
 export function useAnimateOnScroll(containerRef: React.RefObject<HTMLElement | null>, animationRef: React.RefObject<AnimationItem | null>) {
   const { isInView } = usePlayerPlayback(),
-    scrollLoopId = useRef<number>(null),
-    scrollProbe = useRef<Animation>(null),
-    prevFrame = useRef(0),
+    scrollLoopIdRef = useRef<number>(null),
+    scrollProbeRef = useRef<Animation>(null),
+    prevFrameRef = useRef(0),
     stateRef = usePlayerStateRef(),
     dispatch = usePlayerDispatch(),
     { pause, play } = usePlayback({ animationRef }),
@@ -72,7 +73,7 @@ export function useAnimateOnScroll(containerRef: React.RefObject<HTMLElement | n
      * reacts to `animateOnScroll` being toggled after the initial render.
      */
     { config: { animateOnScroll: hasAnimateOnScroll, autoplay: hasAutoplay } } = usePlayerStore(),
-    hadAnimateOnScroll = useRef(hasAnimateOnScroll),
+    hadAnimateOnScrollRef = useRef(hasAnimateOnScroll),
 
     applyScrollProgress = () => {
       const { config } = stateRef.current
@@ -81,7 +82,7 @@ export function useAnimateOnScroll(containerRef: React.RefObject<HTMLElement | n
         return
       }
 
-      const progress = getScrollProgress(containerRef.current, scrollProbe)
+      const progress = getScrollProgress(containerRef.current, scrollProbeRef)
 
       if (progress === null) {
         return
@@ -91,57 +92,54 @@ export function useAnimateOnScroll(containerRef: React.RefObject<HTMLElement | n
         newFrame = progress * (totalFrames - 1),
         epsilon = config.subframe ? 0.1 : 0.5
 
-      if (Math.abs(newFrame - prevFrame.current) < epsilon) {
+      if (Math.abs(newFrame - prevFrameRef.current) < epsilon) {
         return
       }
 
-      prevFrame.current = newFrame
+      prevFrameRef.current = newFrame
       animationRef.current.goToAndStop(newFrame, true)
-      dispatch({
-        patch: { seeker: getSeeker(animationRef.current) },
-        type: 'SET_PLAYBACK'
-      })
+      dispatch({ patch: { seeker: getSeeker(animationRef.current) }, type: 'SET_PLAYBACK' })
     },
     scrollLoop = () => {
-      scrollLoopId.current = requestAnimationFrame(scrollLoop)
+      scrollLoopIdRef.current = requestAnimationFrame(scrollLoop)
       applyScrollProgress()
     },
-    startScrollLoop = useRef(() => {
-      scrollLoopId.current ??= requestAnimationFrame(scrollLoop)
+    startScrollLoopRef = useRef(() => {
+      scrollLoopIdRef.current ??= requestAnimationFrame(scrollLoop)
     }),
-    stopScrollLoop = useRef(() => {
-      if (scrollLoopId.current === null) {
+    stopScrollLoopRef = useRef(() => {
+      if (scrollLoopIdRef.current === null) {
         return
       }
 
-      cancelAnimationFrame(scrollLoopId.current)
-      scrollLoopId.current = null
+      cancelAnimationFrame(scrollLoopIdRef.current)
+      scrollLoopIdRef.current = null
 
       applyScrollProgress()
     }),
-    disposeScrollProbe = useRef(() => {
-      scrollProbe.current?.cancel()
-      scrollProbe.current = null
-      prevFrame.current = 0
+    disposeScrollProbeRef = useRef(() => {
+      scrollProbeRef.current?.cancel()
+      scrollProbeRef.current = null
+      prevFrameRef.current = 0
     }),
 
     /**
      * Hand playback over to – or back from – the scroll loop.
      */
-    handOverPlayback = useRef((isScrollDriven: boolean, isAutoplaying: boolean) => {
+    handOverPlaybackRef = useRef((isScrollDriven: boolean, isAutoplaying: boolean) => {
       if (!animationRef.current) {
         return
       }
 
       if (isScrollDriven) {
         // Seek on the next tick, no matter where playback left off.
-        prevFrame.current = Number.NEGATIVE_INFINITY
+        prevFrameRef.current = Number.NEGATIVE_INFINITY
         pause()
 
         return
       }
 
-      disposeScrollProbe.current()
+      disposeScrollProbeRef.current()
 
       if (isAutoplaying) {
         play()
@@ -149,17 +147,17 @@ export function useAnimateOnScroll(containerRef: React.RefObject<HTMLElement | n
     })
 
   useEffect(() => {
-    if (hadAnimateOnScroll.current === hasAnimateOnScroll) {
+    if (hadAnimateOnScrollRef.current === hasAnimateOnScroll) {
       return
     }
 
-    hadAnimateOnScroll.current = hasAnimateOnScroll
+    hadAnimateOnScrollRef.current = hasAnimateOnScroll
 
-    handOverPlayback.current(hasAnimateOnScroll ?? false, hasAutoplay ?? false)
+    handOverPlaybackRef.current(hasAnimateOnScroll ?? false, hasAutoplay ?? false)
   }, [hasAnimateOnScroll, hasAutoplay])
 
   useEffect(() => {
-    const stop = stopScrollLoop.current
+    const stop = stopScrollLoopRef.current
 
     if (!hasAnimateOnScroll || !isInView) {
       stop()
@@ -167,10 +165,10 @@ export function useAnimateOnScroll(containerRef: React.RefObject<HTMLElement | n
       return
     }
 
-    startScrollLoop.current()
+    startScrollLoopRef.current()
 
     return stop
   }, [hasAnimateOnScroll, isInView])
 
-  useEffect(() => disposeScrollProbe.current, [])
+  useEffect(() => disposeScrollProbeRef.current, [])
 }

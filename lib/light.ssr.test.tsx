@@ -1,7 +1,10 @@
 import { RendererType } from '@aarsteinmedia/lottie-web/utils'
 import { renderToString } from 'react-dom/server'
 import {
-  describe, expect, test, vi
+  describe,
+  expect,
+  test,
+  vi
 } from 'vitest'
 
 vi.mock('@aarsteinmedia/lottie-web/light', () => ({ loadAnimation: vi.fn() }))

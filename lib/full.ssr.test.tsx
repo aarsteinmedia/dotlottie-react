@@ -1,6 +1,9 @@
 import { renderToString } from 'react-dom/server'
 import {
-  describe, expect, test, vi
+  describe,
+  expect,
+  test,
+  vi
 } from 'vitest'
 
 vi.mock('@aarsteinmedia/lottie-web', () => ({ loadAnimation: vi.fn() }))

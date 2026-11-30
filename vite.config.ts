@@ -1,10 +1,14 @@
 import react from '@vitejs/plugin-react'
 import autoprefixer from 'autoprefixer'
 import {
-  readFile, rm, writeFile
+  readFile,
+  rm,
+  writeFile
 } from 'node:fs/promises'
 import {
-  dirname, join, resolve
+  dirname,
+  join,
+  resolve
 } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import flexbugsFixes from 'postcss-flexbugs-fixes'
@@ -77,42 +81,43 @@ export default defineConfig({
   build: {
     copyPublicDir: false,
     cssTarget: 'es2022',
-    lib: {
-      entry: {
-        canvas: resolve(
-          __dirname, 'lib', 'canvas.tsx'
-        ),
-        enums: resolve(
-          __dirname, 'lib', 'enums.ts'
-        ),
-        full: resolve(
-          __dirname, 'lib', 'full.tsx'
-        ),
-        light: resolve(
-          __dirname, 'lib', 'light.tsx'
-        ),
-        svg: resolve(
-          __dirname, 'lib', 'svg.tsx'
-        )
-      },
-      formats: ['es'],
-    },
-    rollupOptions: {
-      external: [
-        '@aarsteinmedia/lottie-web',
-        '@aarsteinmedia/lottie-web/light',
-        '@aarsteinmedia/lottie-web/canvas',
-        '@aarsteinmedia/lottie-web/svg',
-        '@aarsteinmedia/lottie-web/utils',
-        '@aarsteinmedia/lottie-web/dotlottie',
-        'react',
-        'react/jsx-runtime'
-      ],
-      output: {
-        preserveModules: true,
-        preserveModulesRoot: 'lib'
-      }
-    },
+    lib: {entry: {
+      canvas: resolve(
+        __dirname,
+        'lib',
+        'canvas.tsx'
+      ),
+      enums: resolve(
+        __dirname,
+        'lib',
+        'enums.ts'
+      ),
+      full: resolve(
+        __dirname,
+        'lib',
+        'full.tsx'
+      ),
+      light: resolve(
+        __dirname,
+        'lib',
+        'light.tsx'
+      ),
+      svg: resolve(
+        __dirname,
+        'lib',
+        'svg.tsx'
+      )
+    }, formats: ['es']},
+    rolldownOptions: {external: [
+      '@aarsteinmedia/lottie-web',
+      '@aarsteinmedia/lottie-web/light',
+      '@aarsteinmedia/lottie-web/canvas',
+      '@aarsteinmedia/lottie-web/svg',
+      '@aarsteinmedia/lottie-web/utils',
+      '@aarsteinmedia/lottie-web/dotlottie',
+      'react',
+      'react/jsx-runtime'
+    ], output: { preserveModules: true, preserveModulesRoot: 'lib' }},
     target: 'es2024'
   },
   css: { postcss: { plugins: [autoprefixer({ flexbox: 'no-2009' }), flexbugsFixes()] } },
@@ -127,10 +132,5 @@ export default defineConfig({
       tsconfigPath: './tsconfig.build.json'
     })
   ],
-  resolve: {
-    alias: {
-      '@': resolve(__dirname, 'lib'),
-      '@src': resolve(__dirname, 'src')
-    }
-  },
+  resolve: { alias: { '@': resolve(__dirname, 'lib'), '@src': resolve(__dirname, 'src') } },
 })

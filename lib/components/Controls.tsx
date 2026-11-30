@@ -1,7 +1,9 @@
 import type { AnimationDirection, AnimationItem } from '@aarsteinmedia/lottie-web'
 
 import {
-  download, getFilename, PlayMode,
+  download,
+  getFilename,
+  PlayMode,
   RendererType,
 } from '@aarsteinmedia/lottie-web/utils'
 import { useRef, useState } from 'react'
@@ -56,11 +58,8 @@ export default function Controls({
   const { asset, config } = usePlayerStore(),
     playback = usePlayerPlayback(),
     dispatch = usePlayerDispatch(),
-    scrubOrigin = useRef(playback.playerState),
-    [state, setState] = useState({
-      isScrubbing: false,
-      isSettingsOpen: false
-    }),
+    scrubOriginRef = useRef(playback.playerState),
+    [state, setState] = useState({ isScrubbing: false, isSettingsOpen: false }),
 
     isLive = playback.playerState === PlayerState.Playing && !state.isScrubbing,
     liveSeeker = useSeeker(animationRef, isLive),
@@ -70,10 +69,7 @@ export default function Controls({
      * Toggle show Settings.
      */
     toggleSettings = (flag?: boolean) => {
-      setState(prev => ({
-        ...prev,
-        isSettingsOpen: flag ?? !prev.isSettingsOpen
-      }))
+      setState(prev => ({ ...prev, isSettingsOpen: flag ?? !prev.isSettingsOpen }))
     },
 
     /**
@@ -94,7 +90,9 @@ export default function Controls({
       }
 
       const {
-        currentFrame, playDirection, totalFrames
+        currentFrame,
+        playDirection,
+        totalFrames
       } = animationRef.current
 
       if (playback.playerState === PlayerState.Playing) {
@@ -107,10 +105,7 @@ export default function Controls({
 
         return
       }
-      dispatch({
-        patch: { playerState: PlayerState.Playing },
-        type: 'SET_PLAYBACK'
-      })
+      dispatch({ patch: { playerState: PlayerState.Playing }, type: 'SET_PLAYBACK' })
 
       if (config.mode === PlayMode.Bounce) {
         setDirection((playDirection * -1) as AnimationDirection)
@@ -134,10 +129,7 @@ export default function Controls({
     toggleLoop = () => {
       const hasLoop = !config.loop
 
-      dispatch({
-        patch: { loop: hasLoop },
-        type: 'SYNC_CONFIG'
-      })
+      dispatch({ patch: { loop: hasLoop }, type: 'SYNC_CONFIG' })
       setLoop(hasLoop)
     },
 
@@ -150,30 +142,18 @@ export default function Controls({
         newMode = prevMode === PlayMode.Normal ? PlayMode.Bounce : PlayMode.Normal
 
       if (curr.mode !== undefined) {
-        dispatch({
-          patch: { mode: newMode },
-          type: 'SYNC_CONFIG'
-        })
+        dispatch({ patch: { mode: newMode }, type: 'SYNC_CONFIG' })
 
-        dispatch({
-          settings: [
-            ...asset.multiAnimationSettings.slice(0, playback.currentAnimation),
-            {
-              ...curr,
-              mode: newMode
-            },
-            ...asset.multiAnimationSettings.slice(playback.currentAnimation + 1)
-          ],
-          type: 'SET_MULTI_ANIMATION_SETTINGS'
-        })
+        dispatch({settings: [
+          ...asset.multiAnimationSettings.slice(0, playback.currentAnimation),
+          { ...curr, mode: newMode },
+          ...asset.multiAnimationSettings.slice(playback.currentAnimation + 1)
+        ], type: 'SET_MULTI_ANIMATION_SETTINGS'})
 
         return
       }
 
-      dispatch({
-        patch: { mode: newMode },
-        type: 'SYNC_CONFIG'
-      })
+      dispatch({ patch: { mode: newMode }, type: 'SYNC_CONFIG' })
     },
 
     /**
@@ -218,10 +198,7 @@ export default function Controls({
           { totalFrames = 1 } = animationRef.current ?? {}
 
         if (shouldDownload) {
-          download(data, {
-            mimeType,
-            name: `${getFilename(config.src || name)}-${frameOutput(playback.seeker * totalFrames / 100)}.${extension}`,
-          })
+          download(data, { mimeType, name: `${getFilename(config.src || name)}-${frameOutput(playback.seeker * totalFrames / 100)}.${extension}` })
         }
 
         return data
@@ -233,11 +210,13 @@ export default function Controls({
     }
 
   useEventListener(
-    'click', ({ target }) => {
+    'click',
+    ({ target }) => {
       if (!target || !containerRef.current?.contains(target as Node)) {
         toggleSettings(false)
       }
-    }, {
+    },
+    {
       capture: true,
       enabled: state.isSettingsOpen,
       passive: true
@@ -245,11 +224,13 @@ export default function Controls({
   )
 
   useEventListener(
-    'keydown', ({ key }: KeyboardEvent) => {
+    'keydown',
+    ({ key }: KeyboardEvent) => {
       if (key === 'Escape') {
         toggleSettings(false)
       }
-    }, {
+    },
+    {
       capture: true,
       enabled: state.isSettingsOpen,
       passive: true
@@ -314,27 +295,18 @@ export default function Controls({
           tabIndex={0}
           aria-label="Slider for seek"
           onPointerDown={() => {
-            scrubOrigin.current = playback.playerState
-            setState(prev => ({
-              ...prev,
-              isScrubbing: true
-            }))
+            scrubOriginRef.current = playback.playerState
+            setState(prev => ({ ...prev, isScrubbing: true }))
             freeze()
           }}
           onPointerUp={() => {
-            setState(prev => ({
-              ...prev,
-              isScrubbing: false
-            }))
+            setState(prev => ({ ...prev, isScrubbing: false }))
           }}
           onPointerCancel={() => {
-            setState(prev => ({
-              ...prev,
-              isScrubbing: false
-            }))
+            setState(prev => ({ ...prev, isScrubbing: false }))
           }}
           onChange={({ target }) => {
-            seek(`${target.value}%`, scrubOrigin.current)
+            seek(`${target.value}%`, scrubOriginRef.current)
           }}
         />
         <progress className={styles.progress} max="100" value={seeker}></progress>

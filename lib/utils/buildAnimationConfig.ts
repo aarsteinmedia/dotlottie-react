@@ -15,7 +15,9 @@ export function buildAnimationConfig(
   renderer: RendererType
 ): AnimationConfiguration {
   const {
-      asset, config, playback
+      asset,
+      config,
+      playback
     } = state,
     preserveAspectRatio
       = aspectRatio(objectFit),
@@ -28,9 +30,7 @@ export function buildAnimationConfig(
   // Loop
   let hasLoop = Boolean(config.loop)
 
-  if (
-    currentAnimationManifest?.loop !== undefined
-  ) {
+  if (currentAnimationManifest?.loop !== undefined) {
     hasLoop = Boolean(currentAnimationManifest.loop)
   }
   if (currentAnimationSettings?.loop !== undefined) {
@@ -41,9 +41,7 @@ export function buildAnimationConfig(
   let hasAutoplay = !reducedMotionQuery?.matches && Boolean(config.autoplay)
 
   if (!reducedMotionQuery?.matches) {
-    if (
-      currentAnimationManifest?.autoplay !== undefined
-    ) {
+    if (currentAnimationManifest?.autoplay !== undefined) {
       hasAutoplay = Boolean(currentAnimationManifest.autoplay)
     }
     if (currentAnimationSettings?.autoplay !== undefined) {

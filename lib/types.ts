@@ -13,11 +13,15 @@ import type {
   convert,
 } from '@aarsteinmedia/lottie-web/dotlottie'
 import type {
-  PlayerEvent, PlayMode, RendererType
+  PlayerEvent,
+  PlayMode,
+  RendererType
 } from '@aarsteinmedia/lottie-web/utils'
 
 import type {
-  PlayerAsset, PlayerConfig, PlayerPlayback
+  PlayerAsset,
+  PlayerConfig,
+  PlayerPlayback
 } from '@/context/AppContext'
 import type { ObjectFit, PlayerState } from '@/utils/enums'
 
@@ -56,12 +60,8 @@ export interface DotLottieProps {
 export type PlayerProps = Omit<DotLottieProps, 'src'> & { loadAnimation: (params: AnimationConfiguration) => AnimationItem }
 
 export interface DotLottieMethods {
-  addAnimation: (
-    ...args: Parameters<typeof addAnimation>
-  ) => ReturnType<typeof addAnimation>
-  convert: (
-    ...args: Parameters<typeof convert>
-  ) => ReturnType<typeof convert>
+  addAnimation: (...args: Parameters<typeof addAnimation>) => ReturnType<typeof addAnimation>
+  convert: (...args: Parameters<typeof convert>) => ReturnType<typeof convert>
   getIsVisible: () => boolean
   load: (src: string | null) => Promise<void>
   next: () => void
@@ -102,8 +102,8 @@ export interface AppState {
   playback: Readonly<PlayerPlayback>
 }
 
-export type PlayerAction
-  = | {
+export type PlayerAction =
+  | {
     type: 'SYNC_CONFIG'
     patch: Partial<PlayerConfig>
   }

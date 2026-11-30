@@ -1,6 +1,8 @@
 import { PlayMode, RendererType } from '@aarsteinmedia/lottie-web/utils'
 import {
-  describe, expect, test
+  describe,
+  expect,
+  test
 } from 'vitest'
 
 import { createInitialState } from '@/context/playerReducer'
@@ -55,13 +57,11 @@ describe('buildAnimationConfig', () => {
       })
 
     // @ts-expect-error: readonly property
-    state.asset.manifest = {
-      animations: [{
-        id: 'a',
-        loop: true,
-        speed: 1,
-      }],
-    }
+    state.asset.manifest = {animations: [{
+      id: 'a',
+      loop: true,
+      speed: 1,
+    }]}
 
     const config = buildAnimationConfig(
       container,

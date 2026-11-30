@@ -12,20 +12,15 @@ let hasWarnedRenderer = false
 
 export default function DotLottiePlayer({ renderer, ...props }: React.HTMLAttributes<HTMLElement> & DotLottieProps) {
   // The svg build only registers the SVG renderer
-  if (
-    process.env.NODE_ENV !== 'production'
+  if (process.env.NODE_ENV !== 'production'
     && renderer
     && renderer !== RendererType.SVG
-    && !hasWarnedRenderer
-  ) {
+    && !hasWarnedRenderer) {
     hasWarnedRenderer = true
     console.warn(`[dotlottie-react] renderer "${renderer}" is not available in `
       + '@aarsteinmedia/dotlottie-react/svg, falling back to "svg". Import from '
       + '@aarsteinmedia/dotlottie-react to use other renderers.')
   }
 
-  return createDotLottiePlayer(loadAnimation, {
-    ...props,
-    renderer: RendererType.SVG
-  })
+  return createDotLottiePlayer(loadAnimation, { ...props, renderer: RendererType.SVG })
 }

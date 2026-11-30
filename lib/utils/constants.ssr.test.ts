@@ -1,5 +1,7 @@
 import {
-  describe, expect, test
+  describe,
+  expect,
+  test
 } from 'vitest'
 
 describe('constants (server)', () => {

@@ -26,10 +26,7 @@ export default function ErrorMessage() {
         x="50%"
         y="848.017"
         textAnchor="middle"
-        style={{
-          fontFamily: 'system-ui,-apple-system,BlinkMacSystemFont,\'.SFNSText-Regular\',sans-serif',
-          fontSize: '47px',
-        }}
+        style={{ fontFamily: 'system-ui,-apple-system,BlinkMacSystemFont,\'.SFNSText-Regular\',sans-serif', fontSize: '47px' }}
       >
         {errorMessage}
       </text>

@@ -1,5 +1,7 @@
 import {
-  useEffect, useState, useSyncExternalStore
+  useEffect,
+  useState,
+  useSyncExternalStore
 } from 'react'
 
 import { HAS_IO_SUPPORT } from '@/utils/constants'
@@ -7,12 +9,13 @@ import { HAS_IO_SUPPORT } from '@/utils/constants'
 const noop = () => undefined,
   subscribeNoop = () => noop
 
-export function useIntersectionObserver(refObject: React.RefObject<HTMLElement | null>,
-  options?: IntersectionObserverInit) {
+export function useIntersectionObserver(refObject: React.RefObject<HTMLElement | null>, options?: IntersectionObserverInit) {
   const [isInView, setIsInView] = useState(false),
     // false on the server and during hydration, so markup matches; true afterwards if unsupported
     hasNoSupport = useSyncExternalStore(
-      subscribeNoop, () => !HAS_IO_SUPPORT, () => false
+      subscribeNoop,
+      () => !HAS_IO_SUPPORT,
+      () => false
     )
 
   useEffect(() => {

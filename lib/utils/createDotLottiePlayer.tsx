@@ -8,33 +8,32 @@ import Player from '@/components/Player'
 import AppProvider from '@/context/AppProvider'
 import { ObjectFit } from '@/utils/enums'
 
-export function createDotLottiePlayer(loadAnimation: (params: AnimationConfiguration) => AnimationItem,
-  {
-    animateOnScroll,
-    autoplay,
-    background,
-    controls,
-    description,
-    direction = 1,
-    hover,
-    id,
-    intermission,
-    lang = 'en',
-    loop,
-    loopLimit = 0,
-    mode = PlayMode.Normal,
-    objectFit = ObjectFit.Contain,
-    onComplete,
-    onError,
-    onLoad,
-    ref,
-    renderer = RendererType.SVG,
-    simple,
-    speed = 1,
-    src,
-    subframe,
-    ...rest
-  }: React.HTMLAttributes<HTMLElement> & DotLottieProps) {
+export function createDotLottiePlayer(loadAnimation: (params: AnimationConfiguration) => AnimationItem, {
+  animateOnScroll,
+  autoplay,
+  background,
+  controls,
+  description,
+  direction = 1,
+  hover,
+  id,
+  intermission,
+  lang = 'en',
+  loop,
+  loopLimit = 0,
+  mode = PlayMode.Normal,
+  objectFit = ObjectFit.Contain,
+  onComplete,
+  onError,
+  onLoad,
+  ref,
+  renderer = RendererType.SVG,
+  simple,
+  speed = 1,
+  src,
+  subframe,
+  ...rest
+}: React.HTMLAttributes<HTMLElement> & DotLottieProps) {
   return (
     <AppProvider
       animateOnScroll={animateOnScroll}

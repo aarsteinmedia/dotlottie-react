@@ -1,15 +1,25 @@
 import type {
-  AnimationConfiguration, AnimationData, AnimationItem
+  AnimationConfiguration,
+  AnimationData,
+  AnimationItem
 } from '@aarsteinmedia/lottie-web'
 
 import { getAnimationData } from '@aarsteinmedia/lottie-web/dotlottie'
 import { PlayerEvent } from '@aarsteinmedia/lottie-web/utils'
 import {
-  act, cleanup, render, waitFor
+  act,
+  cleanup,
+  render,
+  waitFor
 } from '@testing-library/react'
 import { createRef } from 'react'
 import {
-  afterEach, beforeEach, describe, expect, test, vi
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  test,
+  vi
 } from 'vitest'
 
 import type { DotLottieMethods, DotLottieProps } from '@/types'
@@ -22,10 +32,7 @@ vi.mock('@aarsteinmedia/lottie-web/dotlottie', () => ({
   getAnimationData: vi.fn(),
 }))
 
-type FakeItem = AnimationItem & {
-  animationData: AnimationData
-  emit: (type: string) => void
-}
+type FakeItem = AnimationItem & { animationData: AnimationData, emit: (type: string) => void }
 
 const createAnimation = (name: string) => ({
     fr: 30,
@@ -107,10 +114,7 @@ async function renderLoaded(props: Partial<TestPlayerProps> = {}) {
     expect(loadAnimation).toHaveBeenCalledTimes(1)
   })
 
-  return {
-    ...view,
-    ref
-  }
+  return { ...view, ref }
 }
 
 beforeEach(() => {
@@ -159,10 +163,7 @@ describe('Player', () => {
     })
 
     test('switching animation applies speed and direction to the new instance', async () => {
-      const { ref } = await renderLoaded({
-        direction: -1,
-        speed: 2
-      })
+      const { ref } = await renderLoaded({ direction: -1, speed: 2 })
 
       act(() => {
         ref.current?.next()
@@ -216,10 +217,7 @@ describe('Player', () => {
       const onComplete = vi.fn(),
         onLoad = vi.fn()
 
-      await renderLoaded({
-        onComplete,
-        onLoad
-      })
+      await renderLoaded({ onComplete, onLoad })
 
       act(() => {
         lastItem().emit(PlayerEvent.DOMLoaded)

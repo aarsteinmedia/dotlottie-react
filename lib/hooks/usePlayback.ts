@@ -34,13 +34,7 @@ export function usePlayback({ animationRef }: Props) {
 
       item.pause()
 
-      dispatch({
-        patch: {
-          playerState: PlayerState.Frozen,
-          seeker: getSeeker(item),
-        },
-        type: 'SET_PLAYBACK'
-      })
+      dispatch({ patch: { playerState: PlayerState.Frozen, seeker: getSeeker(item) }, type: 'SET_PLAYBACK' })
     }, [
       animationRef,
       dispatch,
@@ -59,13 +53,7 @@ export function usePlayback({ animationRef }: Props) {
 
       item.pause()
 
-      dispatch({
-        patch: {
-          playerState: PlayerState.Paused,
-          seeker: getSeeker(item),
-        },
-        type: 'SET_PLAYBACK'
-      })
+      dispatch({ patch: { playerState: PlayerState.Paused, seeker: getSeeker(item) }, type: 'SET_PLAYBACK' })
     }, [
       animationRef,
       dispatch,
@@ -84,10 +72,7 @@ export function usePlayback({ animationRef }: Props) {
 
       item.play()
 
-      dispatch({
-        patch: { playerState: PlayerState.Playing },
-        type: 'SET_PLAYBACK'
-      })
+      dispatch({ patch: { playerState: PlayerState.Playing }, type: 'SET_PLAYBACK' })
     }, [
       animationRef,
       dispatch,
@@ -130,14 +115,11 @@ export function usePlayback({ animationRef }: Props) {
 
       item.stop()
 
-      dispatch({
-        patch: {
-          loopsCompleted: 0,
-          playerState: PlayerState.Stopped,
-          seeker: 0,
-        },
-        type: 'SET_PLAYBACK'
-      })
+      dispatch({patch: {
+        loopsCompleted: 0,
+        playerState: PlayerState.Stopped,
+        seeker: 0,
+      }, type: 'SET_PLAYBACK'})
     }, [
       animationRef,
       dispatch,

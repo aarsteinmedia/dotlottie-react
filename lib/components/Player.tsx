@@ -1,12 +1,6 @@
-import type {
-  AnimationSegment,
-  AnimationSettings,
-} from '@aarsteinmedia/lottie-web'
+import type { AnimationSegment, AnimationSettings } from '@aarsteinmedia/lottie-web'
 
-import {
-  clamp,
-  RendererType
-} from '@aarsteinmedia/lottie-web/utils'
+import { clamp, RendererType } from '@aarsteinmedia/lottie-web/utils'
 import {
   lazy,
   Suspense,
@@ -62,10 +56,7 @@ export default function Player({
 }: PlayerProps) {
   const dispatch = usePlayerDispatch(),
     stateRef = usePlayerStateRef(),
-    {
-      config,
-      playback: { playerState }
-    } = usePlayerStore(),
+    { config, playback: { playerState } } = usePlayerStore(),
     containerRef = useRef<HTMLElement>(null),
     {
       animationEventsRef,
@@ -115,7 +106,9 @@ export default function Player({
     next = useCallback(() => {
       const { asset, playback } = stateRef.current,
         target = clamp(
-          playback.currentAnimation + 1, 0, asset.animations.length - 1
+          playback.currentAnimation + 1,
+          0,
+          asset.animations.length - 1
         )
 
       if (target === playback.currentAnimation) {
@@ -126,24 +119,15 @@ export default function Player({
     }, [stateRef, switchInstance]),
 
     setLoopsCompleted = useCallback((value: number) => {
-      dispatch({
-        patch: { loopsCompleted: value },
-        type: 'SET_PLAYBACK'
-      })
+      dispatch({ patch: { loopsCompleted: value }, type: 'SET_PLAYBACK' })
     }, [dispatch]),
 
     setMultiAnimationSettings = useCallback((settings: AnimationSettings[]) => {
-      dispatch({
-        settings,
-        type: 'SET_MULTI_ANIMATION_SETTINGS'
-      })
+      dispatch({ settings, type: 'SET_MULTI_ANIMATION_SETTINGS' })
     }, [dispatch]),
 
     setSegment = useCallback((segment: AnimationSegment) => {
-      dispatch({
-        segment,
-        type: 'SET_SEGMENT'
-      })
+      dispatch({ segment, type: 'SET_SEGMENT' })
     }, [dispatch]),
 
     { getIsVisible } = useVisibility({
@@ -160,7 +144,8 @@ export default function Player({
   }, [config.src, load])
 
   useImperativeHandle(
-    ref, () => {
+    ref,
+    () => {
       return {
         addAnimation: async (...args) => {
           const { addAnimation } = await getDotLottieModule()
@@ -188,7 +173,8 @@ export default function Player({
         setSubframe,
         stop
       }
-    }, [
+    },
+    [
       getIsVisible,
       load,
       next,

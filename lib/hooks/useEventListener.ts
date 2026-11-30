@@ -7,16 +7,14 @@ function isRefObject<T>(value: unknown): value is React.RefObject<T> {
   return value !== null && typeof value === 'object' && 'current' in value
 }
 
-interface ElementOptions<T> {
-  element?:
-    | Window & typeof globalThis
-    | React.RefObject<T>
-    | Element
-    | ScreenOrientation
-    | Document
-    | null
-    | false
-}
+interface ElementOptions<T> {element?:
+  | Window & typeof globalThis
+  | React.RefObject<T>
+  | Element
+  | ScreenOrientation
+  | Document
+  | null
+  | false}
 
 type EventOptions<T> = EventListenerOptions
   & AddEventListenerOptions & ElementOptions<T> & { enabled?: boolean }
@@ -30,16 +28,16 @@ type EventOptions<T> = EventListenerOptions
  * @param options - The element to add the event listener to. Default is the window.
  */
 
-export function useEventListener<
-  E extends Event = Event,
-  T extends Element | null = Element,
->(
+export function useEventListener<E extends Event = Event, T extends Element | null = Element>(
   eventType: string,
   callback: EventHandler<E>,
   options: EventOptions<T>
 ) {
   const {
-      capture: isCapture, element: elementOptions, enabled: isEnabled = true, passive: isPassive
+      capture: isCapture,
+      element: elementOptions,
+      enabled: isEnabled = true,
+      passive: isPassive
     } = options,
 
     element
@@ -62,21 +60,22 @@ export function useEventListener<
       return
     }
 
-    const listenerOptions = {
-        capture: isCapture,
-        passive: isPassive
-      },
+    const listenerOptions = { capture: isCapture, passive: isPassive },
       handler = (e: Event) => {
         callbackRef.current(e as E)
       }
 
     targetElement.addEventListener(
-      eventType, handler, listenerOptions
+      eventType,
+      handler,
+      listenerOptions
     )
 
     return () => {
       targetElement.removeEventListener(
-        eventType, handler, listenerOptions
+        eventType,
+        handler,
+        listenerOptions
       )
     }
   }, [
@@ -90,11 +89,4 @@ export function useEventListener<
   ])
 }
 
-export const WINDOW_LISTENER_OPTS = {
-    capture: false,
-    passive: true
-  } as const,
-  SCROLL_LISTENER_OPTS = {
-    capture: true,
-    passive: true
-  } as const
+export const WINDOW_LISTENER_OPTS = { capture: false, passive: true } as const
