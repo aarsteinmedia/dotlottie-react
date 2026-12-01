@@ -41,6 +41,7 @@ export interface DotLottieProps {
   loopLimit?: number
   mode?: PlayMode
   objectFit?: ObjectFit
+  objectPosition?: React.CSSProperties['objectPosition']
   onComplete?: () => void
   onError?: (message?: string) => void
   onFrame?: (detail: {

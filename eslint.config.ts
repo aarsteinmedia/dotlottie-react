@@ -147,12 +147,13 @@ export default defineConfig([
       '@stylistic/brace-style': [1, '1tbs'],
       '@stylistic/comma-dangle': [1, 'only-multiline'],
       '@stylistic/comma-spacing': 1,
+      '@stylistic/curly-newline': 1,
       '@stylistic/function-call-spacing': 1,
-      '@stylistic/function-paren-newline': 0,
       '@stylistic/indent': [1, 2],
       '@stylistic/indent-binary-ops': [1, 2],
       '@stylistic/jsx-quotes': [1, 'prefer-double'],
       '@stylistic/key-spacing': 1,
+      '@stylistic/linebreak-style': 1,
       '@stylistic/lines-between-class-members': [1, {enforce: [{
         blankLine: 'always',
         next: 'method',
@@ -160,8 +161,14 @@ export default defineConfig([
       }]}],
       '@stylistic/list-style': [1, {
         multiLine: { minItems: 3 },
-        overrides: { '{}': { multiLine: { minItems: 2 }, singleLine: { spacing: 'always' } } },
-        singleLine: { maxItems: 3, spacing: 'never' },
+        overrides: {'{}': {
+          multiLine: { minItems: 2 },
+          singleLine: { spacing: 'always' }
+        }},
+        singleLine: {
+          maxItems: 3,
+          spacing: 'never'
+        },
       }],
       '@stylistic/no-extra-parens': 1,
       '@stylistic/no-multi-spaces': 1,
@@ -411,6 +418,22 @@ export default defineConfig([
     '**/request.ts',
     '**/app/**/*.{ts,tsx}',
     '**/*.d.ts'
-  ], rules: { 'import-x/no-default-export': 0 }},
+  ], rules: {
+    '@stylistic/list-style': [1, {
+      multiLine: { minItems: 3 },
+      overrides: {
+        '()': 'off',
+        '{}': {
+          multiLine: { minItems: 2 },
+          singleLine: { spacing: 'always' }
+        }
+      },
+      singleLine: {
+        maxItems: 3,
+        spacing: 'never'
+      },
+    }],
+    'import-x/no-default-export': 0,
+  }},
   { files: ['**/__tests__/**/*.ts'], rules: { 'sonarjs/no-hardcoded-passwords': 0 } }
 ])

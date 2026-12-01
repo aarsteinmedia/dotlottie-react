@@ -43,6 +43,7 @@ export default function Player({
   loadAnimation,
   loopLimit = 0,
   objectFit = ObjectFit.Contain,
+  objectPosition = 'center',
   onComplete,
   onError: onLoadError,
   onFrame,
@@ -229,7 +230,10 @@ export default function Player({
         className={styles.animation}
         aria-hidden={(!description && !config.controls) || undefined}
         ref={containerRef}
-        style={{ background }}
+        style={{
+          background,
+          objectPosition
+        }}
       >
         {playerState === PlayerState.Error
           && (
